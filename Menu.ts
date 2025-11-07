@@ -1,14 +1,37 @@
 import readlinesync = require("readline-sync");
 import { colors } from './src/util/Colors';
+import { Conta } from "./src/model/Conta";
 
 export function main() {
 
     let opcao: number;
 
+    const conta1: Conta = new Conta(1, 123, 1, "Adriana", 10000);
+    conta1.visualizar();
+    conta1.sacar(10500)
+    conta1.visualizar();
+    conta1.depositar(5000);
+    conta1.visualizar();
+
+    const conta2: Conta = new Conta(2, 123, 1, "Natasha", 6800);
+    conta2.visualizar();
+    conta2.depositar(2000);
+    conta2.visualizar();
+    conta2.sacar(800);
+    conta2.visualizar();
+
+    // teste extra para deposito
+    console.log("\nDepositando R$1000 na Conta 2");
+    conta2.depositar(1000);
+    conta2.visualizar();
+
+    console.log("Depositando R$500 na Conta 1");
+    conta1.depositar(500);
+    conta2.visualizar();
 
     while (true) {
 
-        console.log(colors.bg.black, colors.fg.yellow);
+            console.log(colors.bg.black, colors.fg.yellow);
         console.log("*****************************************************");
         console.log("                                                     ");
         console.log("                BANCO DO BRAZIL COM Z                ");
