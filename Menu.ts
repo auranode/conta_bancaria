@@ -1,33 +1,56 @@
 import readlinesync = require("readline-sync");
 import { colors } from './src/util/Colors';
 import { Conta } from "./src/model/Conta";
+import { ContaCorrente } from "./src/model/ContaCorrente";
+import { ContaPoupanca } from "./src/model/ContaPoupanca";
 
 export function main() {
 
     let opcao: number;
+    
+    ///const conta: Conta = void //new Conta(1, 123, 1, "Adriana", 10000);
+    ///conta.visualizar();
+    ///conta.sacar(10500);
+    ///conta.visualizar();
+    ///conta.depositar(5000);
+    ///conta.visualizar();
 
-    const conta1: Conta = new Conta(1, 123, 1, "Adriana", 10000);
-    conta1.visualizar();
-    conta1.sacar(10500)
-    conta1.visualizar();
-    conta1.depositar(5000);
-    conta1.visualizar();
+    const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
+    contacorrente.visualizar();
+    contacorrente.sacar(2000);
+    contacorrente.visualizar();
+    contacorrente.depositar(1000);
+    contacorrente.visualizar();
 
-    const conta2: Conta = new Conta(2, 123, 1, "Natasha", 6800);
-    conta2.visualizar();
-    conta2.depositar(2000);
-    conta2.visualizar();
-    conta2.sacar(800);
-    conta2.visualizar();
+    const contapoupanca: ContaPoupanca = new ContaPoupanca(3, 123, 2, "Victor", 1000, 10);
+    contapoupanca.visualizar();
+    contapoupanca.sacar(200);
+    contapoupanca.visualizar();
+    contapoupanca.depositar(1000);
+    contapoupanca.visualizar();
+
+    ///const conta1: Conta = new Conta(1, 123, 1, "Adriana", 10000);
+    ///conta1.visualizar();
+    ///conta1.sacar(10500)
+    ///conta1.visualizar();
+    ///conta1.depositar(5000);
+    ///conta1.visualizar();
+
+    ///const conta2: Conta = new Conta(2, 123, 1, "Natasha", 6800);
+    ///conta2.visualizar();
+    ///conta2.depositar(2000);
+    ///conta2.visualizar();
+    ///conta2.sacar(800);
+    ///conta2.visualizar();
 
     // teste extra para deposito
-    console.log("\nDepositando R$1000 na Conta 2");
-    conta2.depositar(1000);
-    conta2.visualizar();
+    //console.log("\nDepositando R$1000 na Conta 2");
+    //conta2.depositar(1000);
+    //conta2.visualizar();
 
-    console.log("Depositando R$500 na Conta 1");
-    conta1.depositar(500);
-    conta2.visualizar();
+    //console.log("Depositando R$500 na Conta 1");
+    //conta1.depositar(500);
+    //conta2.visualizar();
 
     while (true) {
 
