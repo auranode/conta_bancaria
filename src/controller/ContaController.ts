@@ -52,6 +52,50 @@ export class ContaController implements ContaRepository {
         return ++this.numero;
     }
 
+    public sacar(numero: number, valor: number): void {
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+            if (conta.sacar(valor) == true)
+                console.log(colors.fg.green, "\nO saque na conta número: " + numero +
+                    " foi efetuado com sucesso!", colors.reset);
+        } else {
+            console.log(colors.fg.red, "\nA conta número: " + numero +
+                " não foi encontrada!", colors.reset);
+        }
+    }
+
+    public depositar(numero: number, valor: number): void {
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+            conta.depositar(valor);
+            console.log(colors.fg.green, "\nO Depósito na Conta número: " + numero +
+                " foi efetuado com sucesso!", colors.reset);
+        } else {
+            console.log(colors.fg.red, "\nA conta número: " + numero +
+                " não foi encontrada!", colors.reset);
+        }
+    }
+
+    public transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
+        let contaOrigem = this.buscarNoArray(numeroOrigem);
+        let contaDestino = this.buscarNoArray(numeroDestino);
+
+        if (contaOrigem != null && contaDestino != null) {
+            if(contaOrigem.sacar(valor) == true){
+                contaDestino.depositar(valor);
+                console.log(colors.fg.green, "\nA Tranferência da Conta número: " + numeroOrigem +
+                " para a conta número: " + numeroDestino + " foi efetuada com sucesso!", colors.reset);      
+            }
+
+        }else 
+        console.log(colors.fg.red, "\n A conta número: " + numeroOrigem +
+                   " e/ou a conta número: " + numeroDestino + " não foram encontradas!",
+                   colors.reset);
+        }
+    
+
     atualizar(conta: Conta): void {
         let buscaConta = this.buscarNoArray(conta.numero);
 
@@ -76,7 +120,6 @@ export class ContaController implements ContaRepository {
             this.listaContas.splice(this.listaContas.indexOf(buscaConta), 1);
             console.log(colors.fg.green, "\nA conta número: " + numero +
                 " foi apagada com sucesso!", colors.reset);
-
         } else {
             console.log(colors.fg.red, "\nA conta número: " + numero +
                 " não foi encontrada!", colors.reset);
@@ -91,5 +134,4 @@ export class ContaController implements ContaRepository {
         }
         return null;
     }
-
-} 
+}
